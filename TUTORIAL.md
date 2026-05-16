@@ -1,20 +1,24 @@
 # Tutorial: Aplikasi Monitor Detak Jantung (Flutter + Health)
 
 ## Ringkasan
+
 Aplikasi ini membaca data detak jantung (heart rate) dari Health Connect (Android) atau Apple Health (iOS), lalu menampilkan daftar data pada layar. Sumber data menggunakan package `health`.
 
 ## Prasyarat
+
 - Flutter stable dengan Dart 3.11+
 - Android: perangkat fisik dengan Health Connect terpasang
 - iOS: perangkat fisik dengan Apple Health (HealthKit)
 
 ## 1. Buat project Flutter
+
 ```bash
 flutter create sample_health
 cd sample_health
 ```
 
 ## 2. Tambahkan dependency
+
 Tambahkan package `health`.
 
 ```bash
@@ -22,6 +26,7 @@ flutter pub add health
 ```
 
 Atau edit `pubspec.yaml`:
+
 ```yaml
 dependencies:
   flutter:
@@ -31,12 +36,15 @@ dependencies:
 ```
 
 Lalu jalankan:
+
 ```bash
 flutter pub get
 ```
 
 ## 3. Konfigurasi Android
+
 ### 3.1. Set minSdk 26
+
 Buka `android/app/build.gradle.kts` dan pastikan `minSdk` bernilai 26.
 
 ```kotlin
@@ -46,6 +54,7 @@ defaultConfig {
 ```
 
 ### 3.2. Tambahkan permission dan Health Connect queries
+
 Edit `android/app/src/main/AndroidManifest.xml` dan gabungkan bagian berikut.
 
 ```xml
@@ -85,7 +94,9 @@ Edit `android/app/src/main/AndroidManifest.xml` dan gabungkan bagian berikut.
 Catatan: pastikan Health Connect sudah terpasang di perangkat Android.
 
 ## 4. Konfigurasi iOS (opsional)
+
 ### 4.1. Tambahkan HealthKit usage description
+
 Edit `ios/Runner/Info.plist` dan tambahkan:
 
 ```xml
@@ -96,12 +107,15 @@ Edit `ios/Runner/Info.plist` dan tambahkan:
 ```
 
 ### 4.2. Aktifkan HealthKit capability
+
 Buka `ios/Runner.xcworkspace` di Xcode, lalu:
+
 - Target Runner
 - Signing & Capabilities
 - Tambahkan `HealthKit`
 
 ## 5. Buat HealthRepository
+
 Buat file `lib/features/heart_rate_tracking/data/health_repository.dart`:
 
 ```dart
@@ -202,6 +216,7 @@ class HealthRepository {
 ```
 
 ## 6. Buat halaman HeartRatePage
+
 Buat file `lib/features/heart_rate_tracking/presentation/pages/heart_rate_page.dart`:
 
 ```dart
@@ -413,6 +428,7 @@ class _HeartRatePageState extends State<HeartRatePage> {
 ```
 
 ## 7. Update main.dart
+
 Edit `lib/main.dart`:
 
 ```dart
@@ -440,6 +456,7 @@ class MyApp extends StatelessWidget {
 ```
 
 ## 8. Jalankan aplikasi
+
 ```bash
 flutter run
 ```
@@ -448,11 +465,13 @@ flutter run
 - iOS: buka Apple Health, lalu izinkan akses saat dialog muncul.
 
 ## 9. Cara kerja singkat
+
 - Tombol "Ambil Data Detak Jantung" memicu `_fetchData()`.
 - Repository meminta izin, lalu menarik data 24 jam terakhir.
 - Data ditampilkan sebagai list BPM dengan waktu pengukuran.
 
 ## 10. Troubleshooting
+
 - Izin ditolak: buka Health Connect/Apple Health dan izinkan akses.
 - Data kosong: pastikan ada data detak jantung di perangkat.
 - Android build gagal: pastikan `minSdk` 26 dan Health Connect terpasang.
